@@ -1,0 +1,16 @@
+# 翻译CLI工具配置文件示例
+# 将此文件复制到 $HOME/.trans_cli.yaml 并修改相应的配置
+
+# 翻译提供商: baidu 或 ai
+provider: baidu
+
+# 百度翻译配置
+baidu:
+  app_id: your_baidu_app_id_here
+  app_secret: your_baidu_app_secret_here
+
+# AI配置 (OpenAI、Claude等)
+ai:
+  base_url: https://api.openai.com/v1
+  token: your_openai_token_here
+  model: gpt-3.5-turbo
