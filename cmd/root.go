@@ -19,6 +19,8 @@ var rootCmd = &cobra.Command{
 	Use:   "trans [文本]",
 	Short: "一个支持多种翻译接口的CLI工具",
 	Long: `
+一个支持多种翻译接口的CLI工具，支持百度翻译和AI翻译。
+
 使用示例:
   trans "你好"          # 中文翻译成英文
   trans "hello"         # 英文翻译成中文`,
