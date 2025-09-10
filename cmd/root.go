@@ -15,6 +15,24 @@ var (
 	provider string
 )
 
+// 语言映射表
+var languageMap = map[string]string{
+	"auto": "自动检测",
+	"cht":  "繁体中文",
+	"chs":  "简体中文",
+	"zh":   "中文",
+	"en":   "英文",
+	"ja":   "日文",
+	"ko":   "韩文",
+	"fr":   "法文",
+	"de":   "德文",
+	"es":   "西班牙文",
+	"ru":   "俄文",
+	"it":   "意大利文",
+	"pt":   "葡萄牙文",
+	"ar":   "阿拉伯文",
+}
+
 var rootCmd = &cobra.Command{
 	Use:   "trans [文本]",
 	Short: "一个支持多种翻译接口的CLI工具",
@@ -79,8 +97,11 @@ var rootCmd = &cobra.Command{
 			return fmt.Errorf("翻译失败: %v", err)
 		}
 
-		// 输出结果
-		fmt.Printf("%s翻译结果: %s\n", cm.Config.Provider, result)
+		// 渲染翻译结果
+		fromLangName := getLanguageName("auto")
+		targetLangName := getLanguageName(targetLang)
+		renderTranslationResult(cm.Config.Provider, result, fromLangName, targetLangName)
+
 		return nil
 	},
 }
@@ -119,4 +140,17 @@ func detectTargetLanguage(text string) string {
 
 	// 默认翻译成中文
 	return "zh"
+}
+
+// getLanguageName 获取语言的显示名称
+func getLanguageName(langCode string) string {
+	if name, exists := languageMap[langCode]; exists {
+		return name
+	}
+	return langCode
+}
+
+func renderTranslationResult(provider, result, fromLangName, targetLangName string) {
+	fmt.Printf("🌐 %s 翻译 | %s → %s\n", provider, fromLangName, targetLangName)
+	fmt.Printf("%s\n", result)
 }

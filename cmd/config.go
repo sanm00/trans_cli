@@ -49,6 +49,7 @@ var setConfigCmd = &cobra.Command{
   baidu.app_secret  - 百度翻译 App Secret
   ai.base_url       - AI服务的基础URL
   ai.token          - AI服务的访问令牌
+  ai.model          - AI模型名称
 
 使用示例:
   config set provider baidu
